@@ -116,7 +116,8 @@ article a{color:#07153f}
       <img class="affiche" src="prophetie-sage.png" alt="Prophétie : le plus sage en ce siècle" loading="lazy">
       <img class="affiche" src="04ce1560-3037-4df3-8733-9b8ab3169c6d.jpg" alt="Deuxième prophétie : le monde est obscurci par les hommes" loading="lazy" onerror="this.remove()">
       <img class="affiche" src="1795881148255.jpg" alt="Troisième prophétie du 26/11/2026" loading="lazy" onerror="this.remove()">
-    </details>
+<div id="photos-actualites"></div>
+</details>
 <details class="prophetisme">
       <summary><span><strong>Prophétisme 1</strong><small>Dieu confondra les sages de ce siècle</small></span></summary>
       <article><h3>Dieu confondra les sages de ce siècle</h3>
@@ -153,6 +154,10 @@ article a{color:#07153f}
 <div class="textes" data-txt="propheties"></div>
 </section>
 <section id="messages" hidden><h2>Messages Prophétiques</h2>
+<details class="prophetisme" open>
+<summary><span><strong>Messages en photos</strong><small>Les messages prophétiques en images</small></span></summary>
+<div id="photos-messages"></div>
+</details>
 <details class="prophetisme" open>
       <summary><span><strong>Prophétisme 1</strong><small>Dieu confondra les sages de ce siècle</small></span></summary>
       <article><h3>Dieu confondra les sages de ce siècle</h3>
@@ -195,7 +200,10 @@ article a{color:#07153f}
 <div class="textes" data-txt="enseignements"></div>
 </section>
 <section id="citations" hidden><h2>Citations</h2>
-<span id="images-citations"></span>
+<details class="prophetisme" open>
+<summary><span><strong>Citations en photos</strong><small>Les citations en images</small></span></summary>
+<div id="photos-citations"></div>
+</details>
 <div class="textes" data-txt="citations"></div>
 </section>
 <section id="annonces" hidden><h2>Annonces</h2>
@@ -603,15 +611,29 @@ function decouper(brut) {
 }
 
 document.querySelectorAll('img.affiche').forEach(i => i.addEventListener('error', () => i.remove()));
-for (let n = 1; n <= 4; n++) {
-  const noms = ['', ' (1)', ' (2)', ' (3)'].map(s => 'citation' + n + s + '.jpg');
-  const img = document.createElement('img');
-  img.className = 'affiche'; img.alt = 'Citation nissiste ' + n; img.loading = 'lazy';
-  let essai = 0;
-  img.onerror = () => ++essai < noms.length ? img.src = encodeURI(noms[essai]) : img.remove();
-  img.src = noms[0];
-  document.getElementById('images-citations').append(img);
+// Photos numérotées : prophetie1.jpg, message1.jpg, citation1.jpg, etc.
+function chargerPhotos(id, prefixe, texte, minimum) {
+  const zone = document.getElementById(id);
+  const fins = ['.jpg', '.jpeg', '.png', ' (1).jpg', ' (2).jpg', ' (3).jpg'];
+  const ajouter = n => {
+    const img = document.createElement('img');
+    img.className = 'affiche'; img.alt = texte + ' ' + n;
+    let essai = 0;
+    const suivante = () => { if (n < 200) ajouter(n + 1); };
+    img.onload = () => { img.onload = null; suivante(); };
+    img.onerror = () => {
+      if (++essai < fins.length) { img.src = encodeURI(prefixe + n + fins[essai]); return; }
+      img.remove();
+      if (n < minimum) suivante();
+    };
+    zone.append(img);
+    img.src = prefixe + n + fins[0];
+  };
+  ajouter(1);
 }
+chargerPhotos('photos-actualites', 'prophetie', 'Prophétie', 1);
+chargerPhotos('photos-messages', 'message', 'Message prophétique', 1);
+chargerPhotos('photos-citations', 'citation', 'Citation', 4);
 document.querySelectorAll('.textes').forEach(charger);
 
 function ajouterBoutonsPartageRubriques() {
