@@ -36,6 +36,7 @@ h1{margin:0;font-size:calc(var(--u)*14);line-height:1;color:#f6c94a;text-shadow:
 .actions-accueil{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 12px}
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 22px;border-radius:24px;background:linear-gradient(#ffe48a,#e9ae28);color:#07153f;text-decoration:none;border:none;font:700 1rem/1.3 Roboto,Arial,sans-serif;cursor:pointer}
 .bouton-secondaire{background:transparent;color:#ffd45a;border:2px solid #f4c44a}
+.partage-rubrique{display:flex;justify-content:center;margin:18px 0 8px}
 .pied{margin:0;padding:12px 8px;text-align:center;background:linear-gradient(#ffe48a,#e9ae28);color:#07153f;font:italic 700 clamp(15px,calc(var(--u)*3),22px) Tinos,serif}
 .barre{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:720px;display:grid;grid-template-columns:repeat(5,1fr);background:#041440;border-top:2px solid #f4c44a;padding-bottom:env(safe-area-inset-bottom)}
 .barre a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:70px;color:#fff;text-decoration:none;font-size:12px;border-bottom:3px solid transparent}
@@ -71,11 +72,15 @@ article a{color:#07153f}
 .champ-form input,.champ-form select,.champ-form textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #f4c44a;background:#041440;color:#fff;font:400 1rem/1.4 Roboto,Arial,sans-serif}
 .carte-membre{background:#fff;color:#1c1a17;border-left:5px solid #e9ae28;border-radius:10px;padding:14px 16px;margin-bottom:10px}
 .carte-membre strong{display:block;color:#07153f;font-size:1.1rem}
-.carte-membre small{display:block;color:#4a5568;font-size:.9rem}
+.carte-membre small{display:block;color:#4a5568;font-size:.9rem;margin-top:2px}
 </style>
 </head>
 <body>
-<header><a href="#plus" aria-label="Menu"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true" stroke="#ffffff" stroke-width="5" stroke-linecap="round"><path d="M3 5h30M3 16h30M3 27h30"/></svg></a><div><h1>E.C.C</h1><p class="devise">Église Corps de Christ</p><p class="devise">Église en ligne</p></div><a href="#annonces" aria-label="Annonces"><svg width="36" height="40" viewBox="0 0 36 40" aria-hidden="true" fill="#ffffff"><path d="M18 2a3 3 0 0 1 3 3v1c6 1.500 9 6.500 9 12v8l4 5v2H2v-2l4-5v-8c0-5.500 3-10.500 9-12V5a3 3 0 0 1 3-3zM13 35h10a5 5 0 0 1-10 0z"/></svg></a></header>
+<header>
+  <a href="#plus" aria-label="Menu"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true" stroke="#ffffff" stroke-width="5" stroke-linecap="round"><path d="M3 5h30M3 16h30M3 27h30"/></svg></a>
+  <div><h1>E.C.C</h1><p class="devise">Église Corps de Christ</p><p class="devise">Église en ligne</p></div>
+  <a href="#annonces" aria-label="Annonces"><svg width="36" height="40" viewBox="0 0 36 40" aria-hidden="true" fill="#ffffff"><path d="M18 2a3 3 0 0 1 3 3v1c6 1.500 9 6.500 9 12v8l4 5v2H2v-2l4-5v-8c0-5.500 3-10.500 9-12V5a3 3 0 0 1 3-3zM13 35h10a5 5 0 0 1-10 0z"/></svg></a>
+</header>
 <main>
 <section id="accueil">
 <img class="logo-accueil" src="copilot_image_1796892995755.png" alt="Logo E.C.C Église Corps de Christ : colombe, flamme et Bible ouverte">
@@ -98,7 +103,7 @@ article a{color:#07153f}
 <p>« Voici, je viens bientôt, et ma rétribution est avec moi, pour rendre à chacun selon ce qu’est son œuvre. Heureux ceux qui lavent leurs robes, afin d’avoir droit à l’arbre de vie ! » — Apocalypse 22:12, 14</p>
 <div class="actions-accueil">
   <a class="bouton" href="#apropos">Lire plus →</a>
-  <button type="button" class="bouton bouton-secondaire" onclick="partagerSite(this)">
+  <button type="button" class="bouton bouton-secondaire" onclick="partagerRubrique(this, 'accueil', 'Accueil')">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
     <span>Partager le site</span>
   </button>
@@ -289,7 +294,9 @@ article a{color:#07153f}
 </section>
 <section id="plus" hidden><h2>Toutes les rubriques</h2>
 <p class="liens"><a href="#accueil">Accueil</a><a href="#enseignements">Enseignements</a><a href="#messages">Messages Prophétiques</a><a href="#videos">Vidéos</a><a href="#actualites">Actualités Prophétiques</a><a href="#bible">Bible</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><a href="#livres">Livres</a><a href="#citations">Citation</a><a href="#reflexion">Réflexion</a><a href="#annonces">Annonce</a><a href="#evenements">Événements</a><a href="#inscription">Inscription des Membres</a><a href="#liste-membres">Liste des Membres</a><a href="#demande-whatsapp">Demande WhatsApp</a></p>
-<button type="button" class="bouton" style="width:100%;margin-top:8px" onclick="partagerSite(this)"><span>Partager le site E.C.C</span></button>
+<div class="partage-rubrique">
+  <button type="button" class="bouton" onclick="partagerRubrique(this, 'plus', 'Toutes les rubriques')"><span>Partager le site E.C.C</span></button>
+</div>
 </section>
 </main>
 <nav class="barre" aria-label="Menu principal">
@@ -300,7 +307,6 @@ article a{color:#07153f}
 <a href="#plus" data-p="plus"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true" fill="currentColor"><circle cx="6" cy="16" r="5"/><circle cx="20" cy="16" r="5"/><circle cx="34" cy="16" r="5"/></svg><span>Plus</span></a>
 </nav>
 <script>
-
 const ENSEIGNEMENTS_INTEGRES = `== Le séjour des morts et le lieu du repos ==
 couverture: enseignement-le-sejour-des-morts-et-le-lieu-du-repos.jpg
 
@@ -442,6 +448,7 @@ function insigne(nom) {
   return s ? s.cloneNode(true) : document.createElement('span');
 }
 const bibliotheques = ['livres', 'enseignements'];
+const textes = {livres: null, enseignements: null};
 
 function afficher() {
   const [nom, num] = location.hash.slice(1).split('/');
@@ -456,6 +463,7 @@ function afficher() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', afficher);
+
 async function charger(zone) {
   const nom = zone.dataset.txt;
   try {
@@ -497,7 +505,8 @@ function carte(zone, titre, texte) {
 }
 
 function miseEnPage(article, lignes) {
-  article.querySelector('p').remove();
+  const ancienP = article.querySelector('p');
+  if (ancienP) ancienP.remove();
   lignes.map(l => l.trim()).filter(Boolean).forEach(ligne => {
     const p = document.createElement('p');
     const v = ligne.match(/^(\d+)\s+(.*)$/);
@@ -544,8 +553,6 @@ function sansImage(nom) {
   d.append(insigne(nom));
   return d;
 }
-
-const textes = {livres: null, enseignements: null};
 
 function montrerListe(nom) {
   const zone = document.querySelector('#' + nom + ' .textes');
@@ -606,15 +613,39 @@ for (let n = 1; n <= 4; n++) {
   document.getElementById('images-citations').append(img);
 }
 document.querySelectorAll('.textes').forEach(charger);
+
+function ajouterBoutonsPartageRubriques() {
+  document.querySelectorAll('section:not(#accueil):not(#plus)').forEach(sec => {
+    const h2 = sec.querySelector('h2');
+    const titreRubrique = h2 ? h2.textContent.trim() : sec.id;
+    const wrap = document.createElement('div');
+    wrap.className = 'partage-rubrique';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bouton bouton-secondaire';
+    btn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' +
+      '<span>Partager cette rubrique</span>';
+    btn.addEventListener('click', () => partagerRubrique(btn, sec.id, titreRubrique));
+
+    wrap.append(btn);
+    sec.append(wrap);
+  });
+}
+
+ajouterBoutonsPartageRubriques();
 afficher();
 
 var NUMERO_WHATSAPP_ECC = "243989108367";
+var BASE_URL_ECC = "https://portiernissimalango-commits.github.io/";
 
-function partagerSite(btn) {
+function partagerRubrique(btn, sectionId, titreRubrique) {
+  const lien = BASE_URL_ECC + (sectionId && sectionId !== 'accueil' ? '#' + sectionId : '');
   const donnees = {
-    title: 'E.C.C — Église Corps de Christ',
-    text: 'Découvrez E.C.C Église Corps de Christ en ligne : enseignements, messages prophétiques, livres et Bible.',
-    url: 'https://portiernissimalango-commits.github.io/'
+    title: 'E.C.C — ' + titreRubrique,
+    text: 'Découvrez la rubrique "' + titreRubrique + '" sur E.C.C Église Corps de Christ :',
+    url: lien
   };
   if (navigator.share) {
     navigator.share(donnees).catch(() => {});
@@ -626,7 +657,7 @@ function partagerSite(btn) {
       setTimeout(() => label.textContent = ancien, 2500);
     });
   } else {
-    window.open('https://wa.me/?text=' + encodeURIComponent(donnees.text + ' ' + donnees.url), '_blank');
+    window.open('https://wa.me/?text=' + encodeURIComponent(donnees.text + ' ' + donnees.url), '_blank', 'noopener');
   }
 }
 
@@ -649,10 +680,17 @@ function afficherListeMembres() {
   membres.forEach((m, idx) => {
     const div = document.createElement('div');
     div.className = 'carte-membre';
-    div.innerHTML =
-      '<strong>' + (idx + 1) + '. ' + m.nom + '</strong>' +
-      '<small>Pays / Ville : ' + m.pays + ' — Souhait : ' + m.engagement + '</small>' +
-      '<small>Inscrit le : ' + m.date + '</small>';
+
+    const strong = document.createElement('strong');
+    strong.textContent = (idx + 1) + '. ' + m.nom;
+
+    const small1 = document.createElement('small');
+    small1.textContent = 'Pays / Ville : ' + m.pays + ' — Souhait : ' + m.engagement;
+
+    const small2 = document.createElement('small');
+    small2.textContent = 'Inscrit le : ' + m.date;
+
+    div.append(strong, small1, small2);
     zone.append(div);
   });
 }
@@ -668,7 +706,7 @@ function exporterMembresCSV() {
     lignes.push([m.nom, m.pays, m.whatsapp, m.email, m.engagement, m.date]
       .map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
   });
-  const blob = new Blob([lignes.join('\n')], {type: 'text/csv;charset=utf-8;'});
+  const blob = new Blob(['\uFEFF' + lignes.join('\n')], {type: 'text/csv;charset=utf-8;'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -708,7 +746,8 @@ document.getElementById("form-inscription-ecc").addEventListener("submit", funct
     "• Souhait : " + engagement + "\n" +
     "• Message / Prière : " + message;
 
-  window.open("https://wa.me/" + NUMERO_WHATSAPP_ECC + "?text=" + encodeURIComponent(texte), "_blank");
+  e.target.reset();
+  window.open("https://wa.me/" + NUMERO_WHATSAPP_ECC + "?text=" + encodeURIComponent(texte), "_blank", "noopener");
 });
 
 document.getElementById("form-demande-whatsapp").addEventListener("submit", function(e) {
@@ -723,7 +762,8 @@ document.getElementById("form-demande-whatsapp").addEventListener("submit", func
     "• Type : " + typeDemande + "\n" +
     "• Message : " + texteDemande;
 
-  window.open("https://wa.me/" + NUMERO_WHATSAPP_ECC + "?text=" + encodeURIComponent(texte), "_blank");
+  e.target.reset();
+  window.open("https://wa.me/" + NUMERO_WHATSAPP_ECC + "?text=" + encodeURIComponent(texte), "_blank", "noopener");
 });
 </script>
 <script data-goatcounter="https://nissisme.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
