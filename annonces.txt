@@ -7,3 +7,6 @@ Gardez la foi jusqu’au bout, car le temps est proche !
 
 Prophète Nissi Gabriel Malango
 Portier de Christ
+<a href="annonce-salut.html" style="display:block;margin:16px 0">
+  <img src="annonce-salut.jpg" alt="Comment faire pour être sauvé ?" style="width:100%;border-radius:10px">
+</a>
