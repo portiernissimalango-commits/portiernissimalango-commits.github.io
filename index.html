@@ -66,6 +66,10 @@ article a{color:#07153f}
 .prophetisme summary::-webkit-details-marker{display:none}
 .prophetisme summary strong{display:block;font:700 1.35rem Tinos,serif;color:#ffd45a}
 .prophetisme summary small{display:block;font-size:1rem}
+.sous-rubrique{display:block;text-decoration:none;border:2px solid #f4c44a;border-radius:14px;padding:14px;margin-bottom:12px;background:linear-gradient(#0d3a93,#061f5c)}
+.sous-rubrique strong{display:block;font:700 1.35rem Tinos,serif;color:#ffd45a}
+.sous-rubrique small{display:block;font-size:1rem;color:#fff}
+.retour-rubrique a{display:inline-block;margin:0 0 12px;color:#ffd45a;text-decoration:none;font-weight:700}
 .carte-citation{background:#fff;color:#1c1a17;border:2px solid #f4c44a;border-radius:14px;padding:16px;margin-bottom:14px;font:400 1.15rem/1.55 "Crimson Text",Georgia,serif}
 .carte-citation .citation-tag{display:inline-block;background:#05184a;color:#ffd45a;border-radius:999px;padding:2px 10px;font:700 .8rem/1.3 Roboto,Arial,sans-serif;margin-bottom:10px}
 .carte-citation .citation-texte{margin:0 0 10px;font-style:italic;color:#0b1736;font-size:1.25rem}
@@ -208,78 +212,57 @@ article a{color:#07153f}
 </section>
 <section id="citations" hidden><h2>NISSISME</h2>
 <img src="logo-nissisme.png" alt="Logo NISSISME" style="display:block;width:70%;max-width:300px;height:auto;margin:8px auto 14px;border-radius:50%">
-
-<details class="prophetisme" open>
-<summary><span><strong>Citations Nissistes</strong><small>Citations publiées avec partage individuel</small></span></summary>
+<a href="#citation-nissiste" class="sous-rubrique"><strong>Citation nissiste</strong><small>Les citations du prophète, à lire et à partager une par une</small></a>
+</section>
+<section id="citation-nissiste" hidden><h2>Citation nissiste</h2>
+<p class="retour-rubrique"><a href="#citations">← Retour à NISSISME</a></p>
 <div id="liste-citations-nissistes">
-  <div class="carte-citation" data-citation-index="0">
-    <span class="citation-tag">Citation Nissiste #1 — Dernier Âge des hommes</span>
-    <img class="affiche" src="24226_2.jpg" alt="Dernier Âge des hommes" loading="lazy" onerror="this.style.display='none'">
-    <p class="citation-texte">« Voici que viennent les jours de détresse, où le ciel s’obscurcira et la terre tremblera. Les nations se dresseront contre les nations, et le temps des hommes touchera à sa fin. Que celui qui a des oreilles entende ce que l’Esprit annonce pour l’ultime heure. »</p>
-    <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
-    <div class="citation-actions">
-      <button type="button" class="bouton bouton-secondaire btn-partager-citation" onclick="partagerCitation(this, 0)">Partager cette citation</button>
-    </div>
-  </div>
-
-  <div class="carte-citation" data-citation-index="1">
-    <span class="citation-tag">Citation Nissiste #2 — Dernier Âge des hommes</span>
-    <img class="affiche" src="24227_2.jpg" alt="Dernier Âge des hommes" loading="lazy" onerror="this.style.display='none'">
+  <div class="carte-citation">
+    <span class="citation-tag">Citation nissiste #1 — Dernier Âge des hommes</span>
+    <img class="affiche" src="nissiste1.jpg" alt="Citation nissiste 1 : Dernier Âge des hommes" loading="lazy">
     <p class="citation-texte">« Je crois que nous sommes regardés comme de petits enfants inconscients dans ce monde : on nous met des jouets entre les mains pour nous aveugler, en nous parlant d’âge d’or et de facilité de vie, mais en vérité, il s’agit de nous mener tous à la perdition. »</p>
     <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
     <div class="citation-actions">
-      <button type="button" class="bouton bouton-secondaire btn-partager-citation" onclick="partagerCitation(this, 1)">Partager cette citation</button>
+      <button type="button" class="bouton bouton-secondaire btn-partager-citation" data-img="nissiste1.jpg" data-num="1" onclick="partagerCitation(this)">Partager cette citation</button>
     </div>
   </div>
-
-  <div class="carte-citation" data-citation-index="2">
-    <span class="citation-tag">Citation Nissiste #3 — L’Alternative à la Course aux IA</span>
-    <img class="affiche" src="24214_2.jpg" alt="L'Alternative à la Course aux IA" loading="lazy" onerror="this.style.display='none'">
-    <p class="citation-texte">« Les bio-droïdes seront le dernier monde : voilà l’alternative à la course aux IA. »</p>
-    <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
-    <div class="citation-actions">
-      <button type="button" class="bouton bouton-secondaire btn-partager-citation" onclick="partagerCitation(this, 2)">Partager cette citation</button>
-    </div>
-  </div>
-
-  <div class="carte-citation" data-citation-index="3">
-    <span class="citation-tag">Citation Nissiste #4 — Dernier Âge des hommes</span>
-    <img class="affiche" src="24208_2.jpg" alt="Dernier Âge des hommes" loading="lazy" onerror="this.style.display='none'">
-    <p class="citation-texte">« Chaque pas que fait le monde le conduit vers une fin fatale. »</p>
-    <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
-    <div class="citation-actions">
-      <button type="button" class="bouton bouton-secondaire btn-partager-citation" onclick="partagerCitation(this, 3)">Partager cette citation</button>
-    </div>
-  </div>
-
-  <div class="carte-citation" data-citation-index="4">
-    <span class="citation-tag">Citation Nissiste #5 — Dernier Âge des hommes</span>
-    <img class="affiche" src="24212_2.jpg" alt="Dernier Âge des hommes" loading="lazy" onerror="this.style.display='none'">
+  <div class="carte-citation">
+    <span class="citation-tag">Citation nissiste #2 — Dernier Âge des hommes</span>
+    <img class="affiche" src="nissiste2.jpg" alt="Citation nissiste 2 : Dernier Âge des hommes" loading="lazy">
     <p class="citation-texte">« Une évolution qui dégrade l’homme de ses fonctions n’est pas une évolution mais une destruction. »</p>
     <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
     <div class="citation-actions">
-      <button type="button" class="bouton bouton-secondaire btn-partager-citation" onclick="partagerCitation(this, 4)">Partager cette citation</button>
+      <button type="button" class="bouton bouton-secondaire btn-partager-citation" data-img="nissiste2.jpg" data-num="2" onclick="partagerCitation(this)">Partager cette citation</button>
     </div>
   </div>
-
-  <div class="carte-citation" data-citation-index="5">
-    <span class="citation-tag">Citation Nissiste #6 — L’Alternative à la Course aux IA</span>
-    <img class="affiche" src="24215.png" alt="L'Alternative à la Course aux IA" loading="lazy" onerror="this.style.display='none'">
+  <div class="carte-citation">
+    <span class="citation-tag">Citation nissiste #3 — Dernier Âge des hommes</span>
+    <img class="affiche" src="nissiste3.jpg" alt="Citation nissiste 3 : Dernier Âge des hommes" loading="lazy">
+    <p class="citation-texte">« Chaque pas que fait le monde le conduit vers une fin fatale. »</p>
+    <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
+    <div class="citation-actions">
+      <button type="button" class="bouton bouton-secondaire btn-partager-citation" data-img="nissiste3.jpg" data-num="3" onclick="partagerCitation(this)">Partager cette citation</button>
+    </div>
+  </div>
+  <div class="carte-citation">
+    <span class="citation-tag">Citation nissiste #4 — Dernier Âge des hommes</span>
+    <img class="affiche" src="nissiste4.jpg" alt="Citation nissiste 4 : Dernier Âge des hommes" loading="lazy">
+    <p class="citation-texte">« Voici que viennent les jours de détresse, où le ciel s’obscurcira et la terre tremblera. Les nations se dresseront contre les nations, et le temps des hommes touchera à sa fin. Que celui qui a des oreilles entende ce que l’Esprit annonce pour l’ultime heure. »</p>
+    <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
+    <div class="citation-actions">
+      <button type="button" class="bouton bouton-secondaire btn-partager-citation" data-img="nissiste4.jpg" data-num="4" onclick="partagerCitation(this)">Partager cette citation</button>
+    </div>
+  </div>
+  <div class="carte-citation">
+    <span class="citation-tag">Citation nissiste #5 — L’Alternative à la Course aux IA</span>
+    <img class="affiche" src="nissiste5.jpg" alt="Citation nissiste 5 : L’Alternative à la Course aux IA" loading="lazy">
     <p class="citation-texte">« Les bio-droïdes seront le dernier monde : voilà l’alternative à la course aux IA. »</p>
     <p class="citation-auteur">Prophète Jonath Gabriel Nissi Malango — PORTIER DE CHRIST</p>
     <div class="citation-actions">
-      <button type="button" class="bouton bouton-secondaire btn-partager-citation" onclick="partagerCitation(this, 5)">Partager cette citation</button>
+      <button type="button" class="bouton bouton-secondaire btn-partager-citation" data-img="nissiste5.jpg" data-num="5" onclick="partagerCitation(this)">Partager cette citation</button>
     </div>
   </div>
 </div>
-<div id="citations-nissistes-auto"></div>
-</details>
-
-<details class="prophetisme">
-<summary><span><strong>NISSISME en photos</strong><small>Les images NISSISME</small></span></summary>
-<div id="photos-citations"></div>
-</details>
-<div class="textes" data-txt="citations"></div>
 </section>
 <section id="annonces" hidden><h2>Annonces</h2>
 <a href="annonce-salut.html"><img class="affiche" src="annonce-salut.jpg" alt="Comment faire pour être sauvé ?"></a>
@@ -709,7 +692,6 @@ function chargerPhotos(id, prefixe, texte, minimum) {
 }
 chargerPhotos('photos-actualites', 'prophetie', 'Prophétie', 1);
 chargerPhotos('photos-messages', 'message', 'Message prophétique', 1);
-chargerPhotos('photos-citations', 'citation', 'Citation', 4);
 document.querySelectorAll('.textes').forEach(charger);
 
 function ajouterBoutonsPartageRubriques() {
@@ -738,23 +720,33 @@ afficher();
 var NUMERO_WHATSAPP_ECC = "243989108367";
 var BASE_URL_ECC = "https://portiernissimalango-commits.github.io/";
 
-function partagerCitation(btn, index) {
+async function partagerCitation(btn) {
   const carteCit = btn.closest('.carte-citation');
   if (!carteCit) return;
-  const tag = (carteCit.querySelector('.citation-tag')?.textContent || 'Citation Nissiste').trim();
+  const tag = (carteCit.querySelector('.citation-tag')?.textContent || 'Citation nissiste').trim();
   const texte = (carteCit.querySelector('.citation-texte')?.textContent || '').trim();
   const auteur = (carteCit.querySelector('.citation-auteur')?.textContent || '').trim();
-  const lien = BASE_URL_ECC + '#citations';
-  const message = tag + '\n' + texte + (auteur ? '\n— ' + auteur : '') + '\n' + lien;
-
-  if (navigator.share) {
-    navigator.share({ title: tag, text: message, url: lien }).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(message).then(() => {
-      const ancien = btn.textContent;
-      btn.textContent = 'Citation copiée !';
-      setTimeout(() => btn.textContent = ancien, 2200);
-    });
+  const lien = BASE_URL_ECC + '#citation-nissiste';
+  const message = texte + '\n— ' + auteur + '\n' + lien;
+  const ancien = btn.textContent;
+  const info = t => { btn.textContent = t; setTimeout(() => btn.textContent = ancien, 2200); };
+  try {
+    if (navigator.share) {
+      try {
+        const rep = await fetch(btn.dataset.img);
+        const blob = await rep.blob();
+        const fichier = new File([blob], btn.dataset.img, {type: blob.type || 'image/jpeg'});
+        if (navigator.canShare && navigator.canShare({files: [fichier]})) {
+          await navigator.share({files: [fichier], title: tag, text: message});
+          return;
+        }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+      await navigator.share({title: tag, text: message, url: lien});
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(message).then(() => info('Citation copiée !'));
   } else {
     window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
   }
