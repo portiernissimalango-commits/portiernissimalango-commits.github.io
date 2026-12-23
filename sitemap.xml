@@ -1,8 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://portiernissimalango-commits.github.io/NISSISME-/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://portiernissimalango-commits.github.io/NISSISME-/livre-technologie-athee.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://portiernissimalango-commits.github.io/NISSISME-/livre-triomphe-du-bien-sur-le-mal.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://portiernissimalango-commits.github.io/NISSISME-/livre-monde-a-besoin-d-un-roi-juste.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://portiernissimalango-commits.github.io/NISSISME-/livre-eglise-de-ce-siecle-present.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url>
+    <loc>https://portiernissimalango-commits.github.io/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://portiernissimalango-commits.github.io/livre-technologie-athee.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://portiernissimalango-commits.github.io/livre-triomphe-du-bien-sur-le-mal.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://portiernissimalango-commits.github.io/livre-monde-a-besoin-d-un-roi-juste.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://portiernissimalango-commits.github.io/livre-eglise-de-ce-siecle-present.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://portiernissimalango-commits.github.io/dernier-age.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
 </urlset>
