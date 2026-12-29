@@ -336,40 +336,9 @@ article a{color:#07153f}
 <article><p>D’où nous lisez-vous ? Écrivez-moi votre pays.</p><p><a class="bouton" href="mailto:portiernissimalango@gmail.com?subject=Lecteur%20du%20site">Écrire un e-mail</a></p></article>
 </section>
 <section id="inscription" hidden><h2>Inscription des Membres</h2>
-<article><p>Rejoignez la famille de l’E.C.C, Église Corps de Christ en ligne. Remplissez vos informations puis cliquez sur le bouton pour envoyer votre demande d’inscription directement sur WhatsApp.</p></article>
-<form id="form-inscription-ecc">
-  <div class="champ-form">
-    <label for="ecc-nom">Nom et Prénom *</label>
-    <input type="text" id="ecc-nom" required placeholder="Ex. : Jean-Paul Mukendi">
-  </div>
-  <div class="champ-form">
-    <label for="ecc-email">Adresse e-mail</label>
-    <input type="email" id="ecc-email" placeholder="exemple@domaine.com">
-  </div>
-  <div class="champ-form">
-    <label for="ecc-whatsapp">Numéro WhatsApp (avec indicatif) *</label>
-    <input type="tel" id="ecc-whatsapp" required placeholder="Ex. : +243 000 000 000">
-  </div>
-  <div class="champ-form">
-    <label for="ecc-pays">Pays et Ville *</label>
-    <input type="text" id="ecc-pays" required placeholder="Ex. : RD Congo, Lubumbashi">
-  </div>
-  <div class="champ-form">
-    <label for="ecc-engagement">Votre souhait principal</label>
-    <select id="ecc-engagement">
-      <option value="Devenir membre de l'E.C.C en ligne">Devenir membre de l'E.C.C en ligne</option>
-      <option value="Recevoir les messages prophétiques et livres">Recevoir les messages prophétiques et livres</option>
-      <option value="Participer aux temps de prière et d'étude biblique">Participer aux temps de prière et d'étude biblique</option>
-    </select>
-  </div>
-  <div class="champ-form">
-    <label for="ecc-message">Sujet de prière ou présentation (facultatif)</label>
-    <textarea id="ecc-message" rows="3" placeholder="Écrivez votre message ici..."></textarea>
-  </div>
-  <button type="submit" class="bouton" style="width:100%">Envoyer l'inscription sur WhatsApp</button>
-</form>
+<article><p>Rejoignez la famille de l’E.C.C, Église Corps de Christ en ligne. Touchez le bouton ci-dessous, remplissez le formulaire puis validez-le avec « Envoyer ».</p></article>
+<a class="bouton" style="display:block;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSdrd5YQCCRRVC245TrsUHfiY_vsYpVUg3WKyIcYER0GdUd6Pw/viewform" target="_blank" rel="noopener">S’inscrire maintenant</a>
 <div class="actions-accueil" style="margin-top:14px">
-  <a class="bouton bouton-secondaire" href="#liste-membres">Voir la liste des membres</a>
   <a class="bouton bouton-secondaire" href="#demande-whatsapp">Demande WhatsApp</a>
 </div>
 </section>
@@ -418,7 +387,7 @@ article a{color:#07153f}
 </article>
 </section>
 <section id="plus" hidden><h2>Toutes les rubriques</h2>
-<p class="liens"><a href="#accueil">Accueil</a><a href="#enseignements">Enseignements</a><a href="#messages">Messages Prophétiques</a><a href="#videos">Vidéos</a><a href="#actualites">Actualités Prophétiques</a><a href="#bible">Bible</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><a href="#livres">Livres</a><a href="#citations">Citation</a><a href="#reflexion">Réflexion</a><a href="#annonces">Annonce</a><a href="#evenements">Événements</a><a href="#inscription">Inscription des Membres</a><a href="#liste-membres">Liste des Membres</a><a href="#demande-whatsapp">Demande WhatsApp</a><a href="#ligne-priere">Ligne de prière</a></p>
+<p class="liens"><a href="#accueil">Accueil</a><a href="#enseignements">Enseignements</a><a href="#messages">Messages Prophétiques</a><a href="#videos">Vidéos</a><a href="#actualites">Actualités Prophétiques</a><a href="#bible">Bible</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><a href="#livres">Livres</a><a href="#citations">Citation</a><a href="#reflexion">Réflexion</a><a href="#annonces">Annonce</a><a href="#evenements">Événements</a><a href="#inscription">Inscription des Membres</a><a href="#demande-whatsapp">Demande WhatsApp</a><a href="#ligne-priere">Ligne de prière</a></p>
 <div class="partage-rubrique">
   <button type="button" class="bouton" onclick="partagerRubrique(this, 'plus', 'Toutes les rubriques')"><span>Partager le site E.C.C</span></button>
 </div>
@@ -884,41 +853,6 @@ function exporterMembresCSV() {
   a.click();
   URL.revokeObjectURL(url);
 }
-
-document.getElementById("form-inscription-ecc").addEventListener("submit", function(e) {
-  e.preventDefault();
-  var nom = document.getElementById("ecc-nom").value.trim();
-  var email = document.getElementById("ecc-email").value.trim() || "Non précisé";
-  var whatsappMembre = document.getElementById("ecc-whatsapp").value.trim();
-  var pays = document.getElementById("ecc-pays").value.trim();
-  var engagement = document.getElementById("ecc-engagement").value;
-  var message = document.getElementById("ecc-message").value.trim() || "Aucun";
-
-  var membres = lireMembresStockes();
-  membres.push({
-    nom: nom,
-    email: email,
-    whatsapp: whatsappMembre,
-    pays: pays,
-    engagement: engagement,
-    date: new Date().toLocaleDateString('fr-FR')
-  });
-  try {
-    localStorage.setItem('ecc_membres', JSON.stringify(membres));
-  } catch (err) {}
-
-  var texte =
-    "Bonjour E.C.C (Église Corps de Christ), nouvelle demande d'inscription :\n\n" +
-    "• Nom et Prénom : " + nom + "\n" +
-    "• Pays / Ville : " + pays + "\n" +
-    "• WhatsApp : " + whatsappMembre + "\n" +
-    "• E-mail : " + email + "\n" +
-    "• Souhait : " + engagement + "\n" +
-    "• Message / Prière : " + message;
-
-  e.target.reset();
-  window.open("https://wa.me/" + NUMERO_WHATSAPP_ECC + "?text=" + encodeURIComponent(texte), "_blank", "noopener");
-});
 
 document.getElementById("form-demande-whatsapp").addEventListener("submit", function(e) {
   e.preventDefault();
