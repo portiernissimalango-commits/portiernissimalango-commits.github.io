@@ -24,9 +24,9 @@ h1{margin:0;font-size:calc(var(--u)*14);line-height:1;color:#f6c94a;text-shadow:
 .devise{margin:0;font-style:italic;font-size:calc(var(--u)*3.3);line-height:1.3}
 .logo-accueil{display:block;width:72%;max-width:340px;height:auto;margin:12px auto 6px;background:#fff;border:3px solid #f4c44a;border-radius:20px;padding:8px}
 .verset-accueil{margin:6px calc(var(--u)*2.4) 10px;text-align:center;font:italic 400 clamp(15px,calc(var(--u)*3),21px)/1.35 Tinos,serif;color:#ffe48a}
-.banniere{display:block;width:100%;height:auto}
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*1.6);padding:calc(var(--u)*2) calc(var(--u)*2.4)}
 .carte{display:flex;flex-direction:column;min-height:calc(var(--u)*15);border:2px solid #f4c44a;border-radius:calc(var(--u)*2.2);overflow:hidden;background:linear-gradient(#0d3a93,#061f5c);text-decoration:none}
+.carte-pleine{grid-column:1/-1}
 .ic{flex:1;display:flex;align-items:center;justify-content:center;padding:4px}
 .ic svg{max-width:68%;height:calc(var(--u)*7.5)}
 .lb{display:flex;align-items:center;justify-content:center;text-align:center;min-height:calc(var(--u)*5.8);padding:1px;background:linear-gradient(#ffe48a,#e9ae28);color:#07153f;font-size:clamp(10px,calc(var(--u)*2.4),17px);line-height:1.15}
@@ -36,6 +36,7 @@ h1{margin:0;font-size:calc(var(--u)*14);line-height:1;color:#f6c94a;text-shadow:
 .actions-accueil{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 12px}
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 22px;border-radius:24px;background:linear-gradient(#ffe48a,#e9ae28);color:#07153f;text-decoration:none;border:none;font:700 1rem/1.3 Roboto,Arial,sans-serif;cursor:pointer}
 .bouton-secondaire{background:transparent;color:#ffd45a;border:2px solid #f4c44a}
+.bouton-bloc{display:block;width:100%;text-align:center;margin:0 0 10px}
 .partage-rubrique{display:flex;justify-content:center;margin:18px 0 8px}
 .pied{margin:0;padding:12px 8px;text-align:center;background:linear-gradient(#ffe48a,#e9ae28);color:#07153f;font:italic 700 clamp(15px,calc(var(--u)*3),22px) Tinos,serif}
 .barre{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:720px;display:grid;grid-template-columns:repeat(5,1fr);background:#041440;border-top:2px solid #f4c44a;padding-bottom:env(safe-area-inset-bottom)}
@@ -46,7 +47,6 @@ h1{margin:0;font-size:calc(var(--u)*14);line-height:1;color:#f6c94a;text-shadow:
 section[hidden]{display:none}
 section:not(#accueil){padding:14px}
 section>h2{margin:0 0 14px;text-align:center;color:#07153f;background:linear-gradient(#ffe48a,#e9ae28);border-radius:14px;padding:8px;font-size:1.5rem}
-.retour-accueil{display:inline-block;margin:0 0 12px}
 article{background:#fff;color:#1c1a17;border-radius:10px;padding:22px 18px;margin-bottom:14px;font:400 1.15rem/1.6 "Crimson Text",Georgia,serif;overflow-wrap:anywhere}
 article h3{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #c9a04a;text-align:center;color:#0b1736;font-size:1.35rem;line-height:1.3}
 article p{margin:0 0 10px;white-space:pre-line}
@@ -70,7 +70,6 @@ article a{color:#07153f}
 .sous-rubrique strong{display:block;font:700 1.35rem Tinos,serif;color:#ffd45a}
 .sous-rubrique small{display:block;font-size:1rem;color:#fff}
 .retour-rubrique a{display:inline-block;margin:0 0 12px;color:#ffd45a;text-decoration:none;font-weight:700}
-.carte-citation .citation-texte,.carte-citation .citation-auteur{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .carte-citation{background:#fff;color:#1c1a17;border:2px solid #f4c44a;border-radius:14px;padding:16px;margin-bottom:14px;font:400 1.15rem/1.55 "Crimson Text",Georgia,serif}
 .carte-citation .citation-tag{display:inline-block;background:#05184a;color:#ffd45a;border-radius:999px;padding:2px 10px;font:700 .8rem/1.3 Roboto,Arial,sans-serif;margin-bottom:10px}
 .carte-citation .citation-texte{margin:0 0 10px;font-style:italic;color:#0b1736;font-size:1.25rem}
@@ -83,7 +82,9 @@ article a{color:#07153f}
 .champ-form input,.champ-form select,.champ-form textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #f4c44a;background:#041440;color:#fff;font:400 1rem/1.4 Roboto,Arial,sans-serif}
 .carte-membre{background:#fff;color:#1c1a17;border-left:5px solid #e9ae28;border-radius:10px;padding:14px 16px;margin-bottom:10px}
 .carte-membre strong{display:block;color:#07153f;font-size:1.1rem}
-.carte-membre small{display:block;color:#4a5568;font-size:.9rem;margin-top:2px}
+.carte-membre small{display:block;color:#4a5568;font-size:.9rem;margin-top:4px;overflow-wrap:anywhere}
+.logo-nissisme{height:calc(var(--u)*8.5);width:auto;max-width:80%;border-radius:50%}
+.logo-nissisme-section{display:block;width:70%;max-width:300px;height:auto;margin:8px auto 14px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -106,11 +107,11 @@ article a{color:#07153f}
 <a class="carte" href="#apropos"><span class="ic"><svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#ffffff"/><circle cx="29" cy="15" r="5" fill="#0a2a70"/><path d="M21 24h12v18h5v5H20v-5h6V29h-5z" fill="#0a2a70"/></svg></span><span class="lb">À propos</span></a>
 <a class="carte" href="#contact"><span class="ic"><svg width="66" height="46" viewBox="0 0 66 46" aria-hidden="true"><rect width="66" height="46" rx="5" fill="#ffffff"/><path d="M3 5l30 22L63 5M3 42l22-21M63 42L41 21" stroke="#0a2a70" stroke-width="4" fill="none"/></svg></span><span class="lb">Contact</span></a>
 <a class="carte" href="#livres"><span class="ic"><svg width="62" height="50" viewBox="0 0 62 50" aria-hidden="true"><rect x="12" y="2" width="42" height="14" rx="2" fill="#a9582a"/><rect x="5" y="18" width="48" height="14" rx="2" fill="#d9a12c"/><rect x="9" y="34" width="50" height="14" rx="2" fill="#7c3219"/><path d="M18 6h30M11 22h36M15 38h38" stroke="#ffe9a8" stroke-width="3"/></svg></span><span class="lb">Livres</span></a>
-<a class="carte" href="#citations"><span class="ic"><img src="logo-nissisme.png" alt="Logo NISSISME" style="height:calc(var(--u)*8.5);width:auto;max-width:80%;border-radius:50%"></span><span class="lb">NISSISME</span></a>
+<a class="carte" href="#citations"><span class="ic"><img src="logo-nissisme.png" alt="Logo NISSISME" class="logo-nissisme"></span><span class="lb">NISSISME</span></a>
 <a class="carte" href="#reflexion"><span class="ic"><svg width="48" height="54" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 2C12 2 4 11 4 21c0 8 6 12 9 19h22c3-7 9-11 9-19C44 11 36 2 24 2z" fill="#ffd84d"/><path d="M15 43h18v5H15zM18 50h12v5H18z" fill="#cfd5e2"/><path d="M18 24l6 6 6-6M24 30v10" stroke="#a96d00" stroke-width="3" fill="none"/></svg></span><span class="lb">Réflexion</span></a>
 <a class="carte" href="#inscription"><span class="ic"><svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true" fill="#ffffff"><circle cx="22" cy="18" r="8"/><path d="M8 44c0-8 6-13 14-13s14 5 14 13v3H8v-3z"/><path d="M42 16v12M36 22h12" stroke="#f6c94a" stroke-width="4" stroke-linecap="round"/></svg></span><span class="lb">Inscription</span></a>
-<a class="carte" href="#ligne-priere" style="grid-column:1/-1"><span class="ic"><svg width="46" height="51" viewBox="0 0 48 52" aria-hidden="true" fill="#ffffff"><path d="M22 3c-3 0-4 3-5 8l-5 17-7 10 9 11 8-9q2-3 2-8V7q0-4-2-4zM26 3c3 0 4 3 5 8l5 17 7 10-9 11-8-9q-2-3-2-8V7q0-4 2-4z"/></svg></span><span class="lb">Ligne de prière</span></a>
-<a class="carte" href="#annonces" style="grid-column:1/-1"><span class="ic"><svg width="46" height="51" viewBox="0 0 36 40" aria-hidden="true" fill="#ffffff"><path d="M18 2a3 3 0 0 1 3 3v1c6 1.500 9 6.500 9 12v8l4 5v2H2v-2l4-5v-8c0-5.500 3-10.500 9-12V5a3 3 0 0 1 3-3zM13 35h10a5 5 0 0 1-10 0z"/></svg></span><span class="lb">Annonces</span></a>
+<a class="carte carte-pleine" href="#ligne-priere"><span class="ic"><svg width="46" height="51" viewBox="0 0 48 52" aria-hidden="true" fill="#ffffff"><path d="M22 3c-3 0-4 3-5 8l-5 17-7 10 9 11 8-9q2-3 2-8V7q0-4-2-4zM26 3c3 0 4 3 5 8l5 17 7 10-9 11-8-9q-2-3-2-8V7q0-4 2-4z"/></svg></span><span class="lb">Ligne de prière</span></a>
+<a class="carte carte-pleine" href="#annonces"><span class="ic"><svg width="46" height="51" viewBox="0 0 36 40" aria-hidden="true" fill="#ffffff"><path d="M18 2a3 3 0 0 1 3 3v1c6 1.500 9 6.500 9 12v8l4 5v2H2v-2l4-5v-8c0-5.500 3-10.500 9-12V5a3 3 0 0 1 3-3zM13 35h10a5 5 0 0 1-10 0z"/></svg></span><span class="lb">Annonces</span></a>
 </nav>
 <div class="bienvenue"><h2>Bienvenue sur E.C.C</h2>
 <p>« Voici, je viens bientôt, et ma rétribution est avec moi, pour rendre à chacun selon ce qu’est son œuvre. Heureux ceux qui lavent leurs robes, afin d’avoir droit à l’arbre de vie ! » — Apocalypse 22:12, 14</p>
@@ -123,100 +124,42 @@ article a{color:#07153f}
 </div></div>
 <p class="pied">E.C.C... Église Corps de Christ</p>
 </section>
+
 <section id="actualites" hidden><h2>Actualités Prophétiques</h2>
 <details class="prophetisme" open>
-      <summary><span><strong>Prophéties en photos</strong><small>Les prophéties en images</small></span></summary>
-      <img class="affiche" src="prophetie-sage.png" alt="Prophétie : le plus sage en ce siècle" loading="lazy">
-      <img class="affiche" src="04ce1560-3037-4df3-8733-9b8ab3169c6d.jpg" alt="Deuxième prophétie : le monde est obscurci par les hommes" loading="lazy" onerror="this.remove()">
-      <img class="affiche" src="1795881148255.jpg" alt="Troisième prophétie du 26/11/2026" loading="lazy" onerror="this.remove()">
-<div id="photos-actualites"></div>
+  <summary><span><strong>Prophéties en photos</strong><small>Les prophéties en images</small></span></summary>
+  <img class="affiche" src="prophetie-sage.png" alt="Prophétie : le plus sage en ce siècle" loading="lazy">
+  <img class="affiche" src="04ce1560-3037-4df3-8733-9b8ab3169c6d.jpg" alt="Deuxième prophétie : le monde est obscurci par les hommes" loading="lazy">
+  <img class="affiche" src="1795881148255.jpg" alt="Troisième prophétie du 26/11/2026" loading="lazy">
+  <div id="photos-actualites"></div>
 </details>
-<details class="prophetisme">
-      <summary><span><strong>Prophétisme 1</strong><small>Dieu confondra les sages de ce siècle</small></span></summary>
-      <article><h3>Dieu confondra les sages de ce siècle</h3>
-        <p><em>« Car la sagesse de ce monde est une folie devant Dieu. » 1 Corinthiens 3:19 (Louis Segond)</em></p>
-      </article>
-      <article><h3>1. La folie des sages de ce siècle</h3>
-        <p>Les sages de ce siècle croient bâtir le monde. Non, en vérité, ils le détruisent : leur sagesse n'est que folie. Ils élèvent des œuvres qui impressionnent les yeux, ils vantent leurs découvertes et se glorifient de leur intelligence. Mais une œuvre qui rejette son Créateur porte en elle les germes de sa propre ruine.</p>
-      </article>
-      <article><h3>2. La Sagesse qui a construit le monde</h3>
-        <p>La Sagesse a construit le monde avec harmonie, en respectant les lois de la création et de la nature. Chaque chose a reçu sa place, sa saison et sa mission. La terre donne son fruit, les eaux ont leurs limites, et la vie se transmet selon l'ordre établi par Dieu.</p>
-        <p>Mais la sagesse des hommes renverse les lois naturelles divines. Elle veut déplacer les limites, remplacer ce que Dieu a donné et refaire la création à sa propre image.</p>
-      </article>
-      <article><h3>3. La maternité abandonnée à la machine</h3>
-        <p>Ils ont créé les mères porteuses numériques, pour que la femme renonce à son œuvre naturelle. Porter la vie est un mystère et un honneur : l'enfant grandit au rythme du cœur de sa mère. En confiant ce mystère à la machine, l'homme touche à la source même de la famille et fait de la naissance une fabrication.</p>
-      </article>
-      <article><h3>4. Les compagnes artificielles</h3>
-        <p>Ils créent des humanoïdes féminins pour commettre avec eux des choses abominables. Dieu a donné à l'homme une compagne vivante, pour l'amour, le respect et l'alliance. L'homme lui préfère un objet à son image, qui ne contredit pas et n'exige rien. Ainsi le cœur s'endurcit, le foyer se vide et l'alliance est méprisée.</p>
-      </article>
-      <article><h3>5. Le bio-droïde, dernier ouvrage</h3>
-        <p>Leur dernier modèle d'IA sera le bio-droïde, les IA humaines. L'homme voudra unir la chair et la machine et produire un être à sa ressemblance. Ces êtres seront féroces et monstrueux. Ce que l'homme aura façonné pour le servir se dressera contre lui, car il aura donné la puissance sans pouvoir donner la conscience que seul Dieu inspire.</p>
-        <p>La sagesse de l'homme sans Dieu n'est qu'une folie dévastatrice.</p>
-      </article>
-      <article><h3>6. La confusion des sages et l'heure tardive</h3>
-        <p>Dieu confondra la sagesse des sages de ce siècle. Leurs calculs les tromperont et leurs remèdes aggraveront le mal. Alors ils chercheront Dieu pour qu'il les délivre de la dévastation causée par leur ouvrage, mais il sera trop tard pour eux, parce qu'ils l'auront cherché seulement après l'avoir longtemps méprisé.</p>
-      </article>
-      <article><h3>7. L'avertissement</h3>
-        <p>Que celui qui entend veille sur son cœur. Qu'il honore le Créateur, respecte les lois de la vie et ne place pas sa confiance dans l'œuvre de ses mains. La vraie sagesse construit, protège et unit ; elle commence par la crainte de Dieu.</p>
-      </article>
-      <article>
-        <p class="signature"><strong>L'ouvrage de l'homme détruira l'homme.</strong></p>
-        <p class="signature">Prophète Nissi Gabriel Malango<br>PORTIER DE CHRIST<br>Le 03/12/2026</p>
-      </article>
-    </details>
+<div class="bloc-prophetisme-1"></div>
 <div class="textes" data-txt="propheties"></div>
 </section>
+
 <section id="messages" hidden><h2>Messages Prophétiques</h2>
 <details class="prophetisme" open>
-<summary><span><strong>Messages en photos</strong><small>Les messages prophétiques en images</small></span></summary>
-<div id="photos-messages"></div>
+  <summary><span><strong>Messages en photos</strong><small>Les messages prophétiques en images</small></span></summary>
+  <div id="photos-messages"></div>
 </details>
-<details class="prophetisme" open>
-      <summary><span><strong>Prophétisme 1</strong><small>Dieu confondra les sages de ce siècle</small></span></summary>
-      <article><h3>Dieu confondra les sages de ce siècle</h3>
-        <p><em>« Car la sagesse de ce monde est une folie devant Dieu. » 1 Corinthiens 3:19 (Louis Segond)</em></p>
-      </article>
-      <article><h3>1. La folie des sages de ce siècle</h3>
-        <p>Les sages de ce siècle croient bâtir le monde. Non, en vérité, ils le détruisent : leur sagesse n'est que folie. Ils élèvent des œuvres qui impressionnent les yeux, ils vantent leurs découvertes et se glorifient de leur intelligence. Mais une œuvre qui rejette son Créateur porte en elle les germes de sa propre ruine.</p>
-      </article>
-      <article><h3>2. La Sagesse qui a construit le monde</h3>
-        <p>La Sagesse a construit le monde avec harmonie, en respectant les lois de la création et de la nature. Chaque chose a reçu sa place, sa saison et sa mission. La terre donne son fruit, les eaux ont leurs limites, et la vie se transmet selon l'ordre établi par Dieu.</p>
-        <p>Mais la sagesse des hommes renverse les lois naturelles divines. Elle veut déplacer les limites, remplacer ce que Dieu a donné et refaire la création à sa propre image.</p>
-      </article>
-      <article><h3>3. La maternité abandonnée à la machine</h3>
-        <p>Ils ont créé les mères porteuses numériques, pour que la femme renonce à son œuvre naturelle. Porter la vie est un mystère et un honneur : l'enfant grandit au rythme du cœur de sa mère. En confiant ce mystère à la machine, l'homme touche à la source même de la famille et fait de la naissance une fabrication.</p>
-      </article>
-      <article><h3>4. Les compagnes artificielles</h3>
-        <p>Ils créent des humanoïdes féminins pour commettre avec eux des choses abominables. Dieu a donné à l'homme une compagne vivante, pour l'amour, le respect et l'alliance. L'homme lui préfère un objet à son image, qui ne contredit pas et n'exige rien. Ainsi le cœur s'endurcit, le foyer se vide et l'alliance est méprisée.</p>
-      </article>
-      <article><h3>5. Le bio-droïde, dernier ouvrage</h3>
-        <p>Leur dernier modèle d'IA sera le bio-droïde, les IA humaines. L'homme voudra unir la chair et la machine et produire un être à sa ressemblance. Ces êtres seront féroces et monstrueux. Ce que l'homme aura façonné pour le servir se dressera contre lui, car il aura donné la puissance sans pouvoir donner la conscience que seul Dieu inspire.</p>
-        <p>La sagesse de l'homme sans Dieu n'est qu'une folie dévastatrice.</p>
-      </article>
-      <article><h3>6. La confusion des sages et l'heure tardive</h3>
-        <p>Dieu confondra la sagesse des sages de ce siècle. Leurs calculs les tromperont et leurs remèdes aggraveront le mal. Alors ils chercheront Dieu pour qu'il les délivre de la dévastation causée par leur ouvrage, mais il sera trop tard pour eux, parce qu'ils l'auront cherché seulement après l'avoir longtemps méprisé.</p>
-      </article>
-      <article><h3>7. L'avertissement</h3>
-        <p>Que celui qui entend veille sur son cœur. Qu'il honore le Créateur, respecte les lois de la vie et ne place pas sa confiance dans l'œuvre de ses mains. La vraie sagesse construit, protège et unit ; elle commence par la crainte de Dieu.</p>
-      </article>
-      <article>
-        <p class="signature"><strong>L'ouvrage de l'homme détruira l'homme.</strong></p>
-        <p class="signature">Prophète Nissi Gabriel Malango<br>PORTIER DE CHRIST<br>Le 03/12/2026</p>
-      </article>
-    </details>
+<div class="bloc-prophetisme-1"></div>
 </section>
+
 <section id="livres" hidden><h2>Livres</h2>
 <div class="textes" data-txt="livres"></div>
 <p class="liens"><a href="livre-technologie-athee.html">Technologie athée</a><a href="livre-triomphe-du-bien-sur-le-mal.html">Le triomphe du bien sur le mal</a><a href="livre-monde-a-besoin-d-un-roi-juste.html">Le monde a besoin d'un Roi juste</a><a href="livre-eglise-de-ce-siecle-present.html">L'Église de ce siècle présent</a><a href="livre-trois-grandes-guerres.html">Les trois grandes guerres</a></p>
 </section>
+
 <section id="enseignements" hidden><h2>Enseignements</h2>
 <div class="textes" data-txt="enseignements"></div>
 </section>
+
 <section id="citations" hidden><h2>NISSISME</h2>
-<img src="logo-nissisme.png" alt="Logo NISSISME" style="display:block;width:70%;max-width:300px;height:auto;margin:8px auto 14px;border-radius:50%">
+<img src="logo-nissisme.png" alt="Logo NISSISME" class="logo-nissisme-section">
 <a href="#citation-nissiste" class="sous-rubrique"><strong>Citation nissiste</strong><small>Les citations du prophète, à lire et à partager une par une</small></a>
 <a href="#dernier-age-hommes" class="sous-rubrique"><strong>Le dernier Âge des hommes</strong><small>Les citations sur le dernier âge</small></a>
 </section>
+
 <section id="citation-nissiste" hidden><h2>Citation nissiste</h2>
 <p class="retour-rubrique"><a href="#citations">← Retour à NISSISME</a></p>
 <div id="liste-citations-nissistes">
@@ -258,6 +201,7 @@ article a{color:#07153f}
   </div>
 </div>
 </section>
+
 <section id="dernier-age-hommes" hidden><h2>Le dernier Âge des hommes</h2>
 <p class="retour-rubrique"><a href="#citations">← Retour à NISSISME</a></p>
 <div id="liste-citations-dernier-age">
@@ -308,48 +252,77 @@ article a{color:#07153f}
   </div>
 </div>
 </section>
+
 <section id="annonces" hidden><h2>Annonces</h2>
 <a href="livre-trois-grandes-guerres.html"><img class="affiche" src="annonce-troisieme-guerre.jpg" alt="Annonce : La troisième guerre mondiale"></a>
 <a href="annonce-salut.html"><img class="affiche" src="annonce-salut.jpg" alt="Comment faire pour être sauvé ?"></a>
 <img class="affiche" src="annonce-enlevement.jpg" alt="Annonce : L’enlèvement approche" loading="lazy">
 <div class="textes" data-txt="annonces"></div>
 </section>
+
 <section id="reflexion" hidden><h2>Réflexion</h2>
 <img class="affiche" src="Reflexion_Discerner_le_coeur%20(1).jpg" alt="Réflexion : Discerner le cœur de l’homme" loading="lazy">
 <div class="textes" data-txt="questions"></div>
 </section>
+
 <section id="videos" hidden><h2>Vidéos</h2>
 <article><p>Les vidéos seront ajoutées prochainement.</p></article>
 </section>
+
 <section id="bible" hidden><h2>Bible</h2>
 <article><p>« Car la nuit est avancée et le jour approche. » Romains 13:12</p></article><article><p>La Sainte Bible entière, version Louis Segond 1910.</p><p><a class="bouton" href="bible.html">Lire la Bible →</a></p></article>
 </section>
+
 <section id="evenements" hidden><h2>Événements</h2>
 <article><p>Les événements seront annoncés prochainement.</p></article>
 </section>
+
 <section id="apropos" hidden><h2>À propos</h2>
-<article><p>E.C.C — Église Corps du Christ est une Église christocentrique, établie sur le fondement des apôtres et des prophètes de Christ le Seigneur. Elle repose sur la sainte doctrine du Royaume de Christ et propose des enseignements, des livres édifiants, l’actualité prophétique, des citations, des réflexions, la Bible et d’autres ressources spirituelles. Elle rassemble les membres du Corps de Christ à travers Internet.</p></article>
+<article><p>E.C.C — Église Corps de Christ est une Église christocentrique, établie sur le fondement des apôtres et des prophètes de Christ le Seigneur. Elle repose sur la sainte doctrine du Royaume de Christ et propose des enseignements, des livres édifiants, l’actualité prophétique, des citations, des réflexions, la Bible et d’autres ressources spirituelles. Elle rassemble les membres du Corps de Christ à travers Internet.</p></article>
 <article><p class="signature">Auteur : Prophète Jonath Gabriel Nissi Malango<br>PORTIER DE CHRIST</p></article>
 <img class="affiche" src="accueil.jpg" alt="Affiche : Dernier Âge des hommes" loading="lazy">
 </section>
+
 <section id="contact" hidden><h2>Contact</h2>
 <article><p>D’où nous lisez-vous ? Écrivez-moi votre pays.</p><p><a class="bouton" href="mailto:portiernissimalango@gmail.com?subject=Lecteur%20du%20site">Écrire un e-mail</a></p></article>
 </section>
+
 <section id="inscription" hidden><h2>Inscription des Membres</h2>
 <article><p>Rejoignez la famille de l’E.C.C, Église Corps de Christ en ligne. Touchez le bouton ci-dessous, remplissez le formulaire puis validez-le avec « Envoyer ».</p></article>
-<a class="bouton" style="display:block;text-align:center" href="https://docs.google.com/forms/d/e/1FAIpQLSdrd5YQCCRRVC245TrsUHfiY_vsYpVUg3WKyIcYER0GdUd6Pw/viewform" target="_blank" rel="noopener">S’inscrire maintenant</a>
-<div class="actions-accueil" style="margin-top:14px">
+<a class="bouton bouton-bloc" href="https://docs.google.com/forms/d/e/1FAIpQLSdrd5YQCCRRVC245TrsUHfiY_vsYpVUg3WKyIcYER0GdUd6Pw/viewform" target="_blank" rel="noopener">S’inscrire maintenant</a>
+<div class="actions-accueil">
   <a class="bouton bouton-secondaire" href="#demande-whatsapp">Demande WhatsApp</a>
 </div>
 </section>
-<section id="liste-membres" hidden><h2>Liste des Membres</h2>
-<article><p>Membres enregistrés sur cet appareil. Vous pouvez aussi exporter la liste en fichier CSV.</p></article>
-<div id="conteneur-liste-membres"></div>
-<div class="actions-accueil" style="margin-top:14px">
-  <button type="button" class="bouton" onclick="exporterMembresCSV()">Exporter en CSV</button>
-  <a class="bouton bouton-secondaire" href="#inscription">Nouvelle inscription</a>
-</div>
+
+<section id="admin-membres" hidden>
+  <h2>Espace Auteur — Membres</h2>
+  <article>
+    <p>Cet espace est réservé à l’auteur du site (<strong>Prophète Jonath Gabriel Nissi Malango</strong>). Les inscriptions sont lues de manière privée depuis Google Sheets via Google Apps Script.</p>
+    <p>
+      <a class="bouton bouton-bloc" href="https://docs.google.com/forms/d/e/1FAIpQLSdrd5YQCCRRVC245TrsUHfiY_vsYpVUg3WKyIcYER0GdUd6Pw/viewform" target="_blank" rel="noopener">Voir le formulaire d’inscription</a>
+    </p>
+  </article>
+  <article id="zone-acces-auteur">
+    <h3>Connexion sécurisée</h3>
+    <div class="champ-form">
+      <label for="url-apps-script">URL Web App Google Apps Script</label>
+      <input type="url" id="url-apps-script" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div class="champ-form">
+      <label for="token-admin-ecc">Jeton secret (session uniquement)</label>
+      <input type="password" id="token-admin-ecc" autocomplete="off" placeholder="Entrez votre jeton">
+    </div>
+    <div class="actions-accueil">
+      <button type="button" class="bouton" onclick="chargerMembresDistants()">Charger la liste</button>
+      <button type="button" class="bouton bouton-secondaire" onclick="exporterMembresDistantsCSV()">Exporter CSV</button>
+      <button type="button" class="bouton bouton-secondaire" onclick="deconnecterAdmin()">Verrouiller</button>
+    </div>
+    <p id="statut-admin-ecc" style="margin-top:10px"></p>
+  </article>
+  <div id="conteneur-membres-distants"></div>
 </section>
+
 <section id="demande-whatsapp" hidden><h2>Demande WhatsApp</h2>
 <article><p>Envoyez une demande directe sur WhatsApp à l’E.C.C (demande de prière, question, suivi spirituel ou autre requête).</p></article>
 <form id="form-demande-whatsapp">
@@ -370,22 +343,24 @@ article a{color:#07153f}
     <label for="wa-message">Votre demande *</label>
     <textarea id="wa-message" rows="4" required placeholder="Écrivez votre demande ici..."></textarea>
   </div>
-  <button type="submit" class="bouton" style="width:100%">Envoyer la demande sur WhatsApp</button>
+  <button type="submit" class="bouton bouton-bloc">Envoyer la demande sur WhatsApp</button>
 </form>
 </section>
+
 <section id="ligne-priere" hidden><h2>Ligne de prière</h2>
 <article><h3>Ligne directe</h3>
 <p>Besoin de prière ? Contactez directement le Prophète Jonath Gabriel Nissi Malango.</p>
-<p><a class="bouton" style="display:block;text-align:center;margin:0 0 10px" href="https://wa.me/243989108367?text=Bonjour%20Proph%C3%A8te%2C%20je%20demande%20la%20pri%C3%A8re%20pour%20" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-<a class="bouton" style="display:block;text-align:center;margin:0 0 10px" href="tel:+243989108367">Appeler</a>
-<a class="bouton" style="display:block;text-align:center" href="sms:+243989108367">Envoyer un SMS</a></p>
+<p><a class="bouton bouton-bloc" href="https://wa.me/243989108367?text=Bonjour%20Proph%C3%A8te%2C%20je%20demande%20la%20pri%C3%A8re%20pour%20" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+<a class="bouton bouton-bloc" href="tel:+243989108367">Appeler</a>
+<a class="bouton bouton-bloc" href="sms:+243989108367">Envoyer un SMS</a></p>
 </article>
 <article><h3>Prière en commun</h3>
 <p>« Car là où deux ou trois sont assemblés en mon nom, je suis au milieu d’eux. » Matthieu 18:20</p>
 <p><strong>Programme (heure de Lubumbashi)</strong><br>Chaque mardi à 22 h 00<br>Chaque dimanche à 23 h 30</p>
-<p><a class="bouton" style="display:block;text-align:center" href="https://chat.whatsapp.com/F5DFcb9vAypAfi3b9Nr1MC" target="_blank" rel="noopener">Rejoindre le groupe de prière</a></p>
+<p><a class="bouton bouton-bloc" href="https://chat.whatsapp.com/F5DFcb9vAypAfi3b9Nr1MC" target="_blank" rel="noopener">Rejoindre le groupe de prière</a></p>
 </article>
 </section>
+
 <section id="plus" hidden><h2>Toutes les rubriques</h2>
 <p class="liens"><a href="#accueil">Accueil</a><a href="#enseignements">Enseignements</a><a href="#messages">Messages Prophétiques</a><a href="#videos">Vidéos</a><a href="#actualites">Actualités Prophétiques</a><a href="#bible">Bible</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><a href="#livres">Livres</a><a href="#citations">Citation</a><a href="#reflexion">Réflexion</a><a href="#annonces">Annonce</a><a href="#evenements">Événements</a><a href="#inscription">Inscription des Membres</a><a href="#demande-whatsapp">Demande WhatsApp</a><a href="#ligne-priere">Ligne de prière</a></p>
 <div class="partage-rubrique">
@@ -393,6 +368,43 @@ article a{color:#07153f}
 </div>
 </section>
 </main>
+
+<template id="tpl-prophetisme-1">
+<details class="prophetisme">
+  <summary><span><strong>Prophétisme 1</strong><small>Dieu confondra les sages de ce siècle</small></span></summary>
+  <article><h3>Dieu confondra les sages de ce siècle</h3>
+    <p><em>« Car la sagesse de ce monde est une folie devant Dieu. » 1 Corinthiens 3:19 (Louis Segond)</em></p>
+  </article>
+  <article><h3>1. La folie des sages de ce siècle</h3>
+    <p>Les sages de ce siècle croient bâtir le monde. Non, en vérité, ils le détruisent : leur sagesse n'est que folie. Ils élèvent des œuvres qui impressionnent les yeux, ils vantent leurs découvertes et se glorifient de leur intelligence. Mais une œuvre qui rejette son Créateur porte en elle les germes de sa propre ruine.</p>
+  </article>
+  <article><h3>2. La Sagesse qui a construit le monde</h3>
+    <p>La Sagesse a construit le monde avec harmonie, en respectant les lois de la création et de la nature. Chaque chose a reçu sa place, sa saison et sa mission. La terre donne son fruit, les eaux ont leurs limites, et la vie se transmet selon l'ordre établi par Dieu.</p>
+    <p>Mais la sagesse des hommes renverse les lois naturelles divines. Elle veut déplacer les limites, remplacer ce que Dieu a donné et refaire la création à sa propre image.</p>
+  </article>
+  <article><h3>3. La maternité abandonnée à la machine</h3>
+    <p>Ils ont créé les mères porteuses numériques, pour que la femme renonce à son œuvre naturelle. Porter la vie est un mystère et un honneur : l'enfant grandit au rythme du cœur de sa mère. En confiant ce mystère à la machine, l'homme touche à la source même de la famille et fait de la naissance une fabrication.</p>
+  </article>
+  <article><h3>4. Les compagnes artificielles</h3>
+    <p>Ils créent des humanoïdes féminins pour commettre avec eux des choses abominables. Dieu a donné à l'homme une compagne vivante, pour l'amour, le respect et l'alliance. L'homme lui préfère un objet à son image, qui ne contredit pas et n'exige rien. Ainsi le cœur s'endurcit, le foyer se vide et l'alliance est méprisée.</p>
+  </article>
+  <article><h3>5. Le bio-droïde, dernier ouvrage</h3>
+    <p>Leur dernier modèle d'IA sera le bio-droïde, les IA humaines. L'homme voudra unir la chair et la machine et produire un être à sa ressemblance. Ces êtres seront féroces et monstrueux. Ce que l'homme aura façonné pour le servir se dressera contre lui, car il aura donné la puissance sans pouvoir donner la conscience que seul Dieu inspire.</p>
+    <p>La sagesse de l'homme sans Dieu n'est qu'une folie dévastatrice.</p>
+  </article>
+  <article><h3>6. La confusion des sages et l'heure tardive</h3>
+    <p>Dieu confondra la sagesse des sages de ce siècle. Leurs calculs les tromperont et leurs remèdes aggraveront le mal. Alors ils chercheront Dieu pour qu'il les délivre de la dévastation causée par leur ouvrage, mais il sera trop tard pour eux, parce qu'ils l'auront cherché seulement après l'avoir longtemps méprisé.</p>
+  </article>
+  <article><h3>7. L'avertissement</h3>
+    <p>Que celui qui entend veille sur son cœur. Qu'il honore le Créateur, respecte les lois de la vie et ne place pas sa confiance dans l'œuvre de ses mains. La vraie sagesse construit, protège et unit ; elle commence par la crainte de Dieu.</p>
+  </article>
+  <article>
+    <p class="signature"><strong>L'ouvrage de l'homme détruira l'homme.</strong></p>
+    <p class="signature">Prophète Nissi Gabriel Malango<br>PORTIER DE CHRIST<br>Le 03/12/2026</p>
+  </article>
+</details>
+</template>
+
 <nav class="barre" aria-label="Menu principal">
 <a href="#accueil" data-p="accueil"><svg width="38" height="34" viewBox="0 0 64 56" aria-hidden="true" fill="currentColor"><path d="M32 2 2 28l5 6 25-22 25 22 5-6z"/><path d="M32 17 12 35v19h15V39h10v15h15V35z"/></svg><span>Accueil</span></a>
 <a href="#bible" data-p="bible"><svg width="42" height="32" viewBox="0 0 44 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 7Q13 0 3 4v25q10-4 19 2 9-6 19-2V4q-10-4-19 3v24"/></svg><span>Bible</span></a>
@@ -400,7 +412,14 @@ article a{color:#07153f}
 <a href="#evenements" data-p="evenements"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="5" width="30" height="27" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 12h30M10 1v8M24 1v8" stroke="currentColor" stroke-width="3"/><path d="M8 18h4M15 18h4M22 18h4M8 25h4M15 25h4M22 25h4" stroke="currentColor" stroke-width="4"/></svg><span>Événements</span></a>
 <a href="#plus" data-p="plus"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true" fill="currentColor"><circle cx="6" cy="16" r="5"/><circle cx="20" cy="16" r="5"/><circle cx="34" cy="16" r="5"/></svg><span>Plus</span></a>
 </nav>
+
 <script>
+const NUMERO_WHATSAPP_ECC = "243989108367";
+const BASE_URL_ECC = "https://portiernissimalango-commits.github.io/";
+const CLE_URL_SCRIPT_ECC = "ecc_apps_script_url";
+const CLE_TOKEN_SESSION_ECC = "ecc_admin_token_session";
+let membresDistantsCaches = [];
+
 const ENSEIGNEMENTS_INTEGRES = `== Le séjour des morts et le lieu du repos ==
 couverture: enseignement-le-sejour-des-morts-et-le-lieu-du-repos.jpg
 
@@ -420,7 +439,7 @@ Le souffle de vie qui est dans l'homme est semblable au carburant dans un moteur
 
 Ce souffle ne vient donc pas de l'homme : il vient de Dieu. L'homme ne l'a pas fabriqué, il ne peut pas l'acheter, et il ne peut pas le retenir le jour où il doit partir. Quand le souffle s'en va, le corps retourne à la terre.
 
-« Avant que la poussière retourne à la terre, comme elle y était, et que l'esprit retourne à Dieu qui l'a donné. » (Ecclésiaste 12:9)
+« Avant que la poussière retourne à la terre, comme elle y était, et que l'esprit retourne à Dieu qui l'a donné. » (Ecclésiaste 12:7)
 
 Un téléphone déchargé peut être rebranché, une voiture peut être ravitaillée. Mais aucun homme ne peut remettre le souffle de vie dans un corps : Dieu seul en est la source. C'est pourquoi chaque jour reçu est une grâce qu'il ne faut pas gaspiller.
 
@@ -537,6 +556,19 @@ Les citations bibliques sont tirées de la version Louis Segond (1910).
 Prophète Nissi Gabriel Malango
 Portier de Christ`;
 
+function hydraterProphetisme1() {
+  const tpl = document.getElementById('tpl-prophetisme-1');
+  if (!tpl) return;
+  document.querySelectorAll('.bloc-prophetisme-1').forEach((cible, index) => {
+    const clone = tpl.content.cloneNode(true);
+    if (index === 1) {
+      const details = clone.querySelector('details');
+      if (details) details.open = true;
+    }
+    cible.replaceChildren(clone);
+  });
+}
+
 function insigne(nom) {
   const s = document.querySelector('.grille a[href="#' + nom + '"] svg');
   return s ? s.cloneNode(true) : document.createElement('span');
@@ -553,7 +585,6 @@ function afficher() {
     if (num !== undefined && textes[page][num]) montrerEnseignement(page, +num);
     else montrerListe(page);
   }
-  if (page === 'liste-membres') afficherListeMembres();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', afficher);
@@ -696,33 +727,41 @@ function decouper(brut) {
   return textes;
 }
 
-document.querySelectorAll('section:not(#citations) img.affiche').forEach(i => i.addEventListener('error', () => i.remove()));
-// Photos numérotées : prophetie1.jpg, message1.jpg, citation1.jpg, etc.
-function chargerPhotos(id, prefixe, texte, minimum) {
+document.querySelectorAll('img.affiche').forEach(i => i.addEventListener('error', () => i.remove()));
+
+function chargerPhotos(id, prefixe, texte, maxEssais = 12) {
   const zone = document.getElementById(id);
-  const fins = ['.jpg', '.jpeg', '.png', ' (1).jpg', ' (2).jpg', ' (3).jpg'];
-  const ajouter = n => {
+  if (!zone) return;
+  const extensions = ['.jpg', '.jpeg', '.png'];
+  const testerNumero = n => {
+    if (n > maxEssais) return;
+    let indexExt = 0;
     const img = document.createElement('img');
-    img.className = 'affiche'; img.alt = texte + ' ' + n;
-    let essai = 0;
-    const suivante = () => { if (n < 200) ajouter(n + 1); };
-    img.onload = () => { img.onload = null; suivante(); };
-    img.onerror = () => {
-      if (++essai < fins.length) { img.src = encodeURI(prefixe + n + fins[essai]); return; }
-      img.remove();
-      if (n < minimum) suivante();
+    img.className = 'affiche';
+    img.alt = texte + ' ' + n;
+    img.loading = 'lazy';
+    img.onload = () => {
+      zone.append(img);
+      testerNumero(n + 1);
     };
-    zone.append(img);
-    img.src = prefixe + n + fins[0];
+    img.onerror = () => {
+      indexExt++;
+      if (indexExt < extensions.length) {
+        img.src = encodeURI(prefixe + n + extensions[indexExt]);
+      }
+    };
+    img.src = encodeURI(prefixe + n + extensions[0]);
   };
-  ajouter(1);
+  testerNumero(1);
 }
-chargerPhotos('photos-actualites', 'prophetie', 'Prophétie', 1);
-chargerPhotos('photos-messages', 'message', 'Message prophétique', 1);
+chargerPhotos('photos-actualites', 'prophetie', 'Prophétie', 12);
+chargerPhotos('photos-messages', 'message', 'Message prophétique', 12);
+
+hydraterProphetisme1();
 document.querySelectorAll('.textes').forEach(charger);
 
 function ajouterBoutonsPartageRubriques() {
-  document.querySelectorAll('section:not(#accueil):not(#plus)').forEach(sec => {
+  document.querySelectorAll('section:not(#accueil):not(#plus):not(#admin-membres)').forEach(sec => {
     const h2 = sec.querySelector('h2');
     const titreRubrique = h2 ? h2.textContent.trim() : sec.id;
     const wrap = document.createElement('div');
@@ -743,9 +782,6 @@ function ajouterBoutonsPartageRubriques() {
 
 ajouterBoutonsPartageRubriques();
 afficher();
-
-var NUMERO_WHATSAPP_ECC = "243989108367";
-var BASE_URL_ECC = "https://portiernissimalango-commits.github.io/";
 
 async function partagerCitation(btn) {
   const carteCit = btn.closest('.carte-citation');
@@ -790,7 +826,8 @@ function partagerRubrique(btn, sectionId, titreRubrique) {
     navigator.share(donnees).catch(() => {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(donnees.url).then(() => {
-      const label = btn.querySelector('span');
+      const label = btn?.querySelector('span');
+      if (!label) return;
       const ancien = label.textContent;
       label.textContent = 'Lien copié !';
       setTimeout(() => label.textContent = ancien, 2500);
@@ -800,52 +837,110 @@ function partagerRubrique(btn, sectionId, titreRubrique) {
   }
 }
 
-function lireMembresStockes() {
-  try {
-    return JSON.parse(localStorage.getItem('ecc_membres') || '[]');
-  } catch (e) {
-    return [];
-  }
+function nettoyerTexte(val) {
+  return String(val ?? '').trim();
 }
 
-function afficherListeMembres() {
-  const zone = document.getElementById('conteneur-liste-membres');
-  const membres = lireMembresStockes();
+function initialiserConfigAdmin() {
+  const inputUrl = document.getElementById('url-apps-script');
+  const inputToken = document.getElementById('token-admin-ecc');
+  const urlSauvee = localStorage.getItem(CLE_URL_SCRIPT_ECC);
+  const tokenSession = sessionStorage.getItem(CLE_TOKEN_SESSION_ECC);
+
+  if (inputUrl && urlSauvee) inputUrl.value = urlSauvee;
+  if (inputToken && tokenSession) inputToken.value = tokenSession;
+}
+
+function deconnecterAdmin() {
+  sessionStorage.removeItem(CLE_TOKEN_SESSION_ECC);
+  membresDistantsCaches = [];
+  const inputToken = document.getElementById('token-admin-ecc');
+  const statut = document.getElementById('statut-admin-ecc');
+  const zone = document.getElementById('conteneur-membres-distants');
+  if (inputToken) inputToken.value = '';
+  if (zone) zone.replaceChildren();
+  if (statut) statut.textContent = 'Session verrouillée.';
+}
+
+async function chargerMembresDistants() {
+  const inputUrl = document.getElementById('url-apps-script');
+  const inputToken = document.getElementById('token-admin-ecc');
+  const statut = document.getElementById('statut-admin-ecc');
+  const zone = document.getElementById('conteneur-membres-distants');
+
+  const url = nettoyerTexte(inputUrl?.value);
+  const token = nettoyerTexte(inputToken?.value);
+
+  if (!url.startsWith('https://script.google.com/macros/s/')) {
+    if (statut) statut.textContent = 'URL Apps Script invalide.';
+    return;
+  }
+  if (!token) {
+    if (statut) statut.textContent = 'Veuillez saisir votre jeton secret.';
+    return;
+  }
+
+  localStorage.setItem(CLE_URL_SCRIPT_ECC, url);
+  sessionStorage.setItem(CLE_TOKEN_SESSION_ECC, token);
+
+  if (statut) statut.textContent = 'Chargement en cours...';
   zone.replaceChildren();
-  if (!membres.length) {
-    carte(zone, '', 'Aucun membre enregistré sur cet appareil pour le moment.');
-    return;
+
+  try {
+    const endpoint = `${url}?token=${encodeURIComponent(token)}`;
+    const res = await fetch(endpoint, { cache: 'no-store' });
+    const data = await res.json();
+
+    if (!res.ok || !data.ok) {
+      if (statut) statut.textContent = data.error || 'Accès refusé.';
+      return;
+    }
+
+    const membres = Array.isArray(data.membres) ? data.membres : [];
+    membresDistantsCaches = membres;
+    if (statut) statut.textContent = `${membres.length} membre(s) chargé(s).`;
+
+    if (!membres.length) {
+      carte(zone, '', 'Aucune inscription trouvée.');
+      return;
+    }
+
+    membres.forEach((m, idx) => {
+      const div = document.createElement('div');
+      div.className = 'carte-membre';
+
+      const cles = Object.keys(m);
+      const titre = document.createElement('strong');
+      titre.textContent = `${idx + 1}. ${nettoyerTexte(m[cles[1]] || m[cles[0]] || 'Membre')}`;
+
+      const details = document.createElement('small');
+      details.textContent = cles
+        .map(k => `${k}: ${nettoyerTexte(m[k])}`)
+        .join(' | ');
+
+      div.append(titre, details);
+      zone.append(div);
+    });
+  } catch (err) {
+    if (statut) statut.textContent = 'Impossible de joindre le service (vérifiez le déploiement et les autorisations).';
   }
-  membres.forEach((m, idx) => {
-    const div = document.createElement('div');
-    div.className = 'carte-membre';
-
-    const strong = document.createElement('strong');
-    strong.textContent = (idx + 1) + '. ' + m.nom;
-
-    const small1 = document.createElement('small');
-    small1.textContent = 'Pays / Ville : ' + m.pays + ' — Souhait : ' + m.engagement;
-
-    const small2 = document.createElement('small');
-    small2.textContent = 'Inscrit le : ' + m.date;
-
-    div.append(strong, small1, small2);
-    zone.append(div);
-  });
 }
 
-function exporterMembresCSV() {
-  const membres = lireMembresStockes();
-  if (!membres.length) {
-    alert('Aucun membre à exporter.');
+function exporterMembresDistantsCSV() {
+  if (!membresDistantsCaches.length) {
+    alert('Chargez d’abord la liste des membres.');
     return;
   }
-  const lignes = ['Nom,Pays/Ville,WhatsApp,Email,Souhait,Date'];
-  membres.forEach(m => {
-    lignes.push([m.nom, m.pays, m.whatsapp, m.email, m.engagement, m.date]
-      .map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
+  const colonnes = Array.from(
+    new Set(membresDistantsCaches.flatMap(m => Object.keys(m || {})))
+  );
+  const lignes = [colonnes.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')];
+  membresDistantsCaches.forEach(m => {
+    lignes.push(
+      colonnes.map(c => `"${String(m[c] ?? '').replace(/"/g, '""')}"`).join(',')
+    );
   });
-  const blob = new Blob(['\uFEFF' + lignes.join('\n')], {type: 'text/csv;charset=utf-8;'});
+  const blob = new Blob(['\uFEFF' + lignes.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -854,13 +949,15 @@ function exporterMembresCSV() {
   URL.revokeObjectURL(url);
 }
 
+initialiserConfigAdmin();
+
 document.getElementById("form-demande-whatsapp").addEventListener("submit", function(e) {
   e.preventDefault();
-  var nom = document.getElementById("wa-nom").value.trim();
-  var typeDemande = document.getElementById("wa-type").value;
-  var texteDemande = document.getElementById("wa-message").value.trim();
+  const nom = document.getElementById("wa-nom").value.trim();
+  const typeDemande = document.getElementById("wa-type").value;
+  const texteDemande = document.getElementById("wa-message").value.trim();
 
-  var texte =
+  const texte =
     "Bonjour E.C.C (Église Corps de Christ), demande directe :\n\n" +
     "• Nom : " + nom + "\n" +
     "• Type : " + typeDemande + "\n" +
@@ -869,10 +966,13 @@ document.getElementById("form-demande-whatsapp").addEventListener("submit", func
   e.target.reset();
   window.open("https://wa.me/" + NUMERO_WHATSAPP_ECC + "?text=" + encodeURIComponent(texte), "_blank", "noopener");
 });
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 </script>
 <script data-goatcounter="https://nissisme.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-  <script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-</script>
 </body>
 </html>
