@@ -162,16 +162,8 @@ article a{color:#07153f}
     </div>
     <p><a href="https://portiernissimalango-commits.github.io/" target="_blank" rel="noopener">https://portiernissimalango-commits.github.io/</a></p>
   </div>
+  <div class="partage-rubrique"><button type="button" class="bouton" onclick="partagerActualite(this)">Partager cet article</button></div>
 </article>
-<details class="prophetisme" open>
-  <summary><span><strong>Prophéties en photos</strong><small>Les prophéties en images</small></span></summary>
-  <img class="affiche" src="prophetie-sage.png" alt="Prophétie : le plus sage en ce siècle" loading="lazy">
-  <img class="affiche" src="04ce1560-3037-4df3-8733-9b8ab3169c6d.jpg" alt="Deuxième prophétie : le monde est obscurci par les hommes" loading="lazy">
-  <img class="affiche" src="1795881148255.jpg" alt="Troisième prophétie du 26/11/2026" loading="lazy">
-  <div id="photos-actualites"></div>
-</details>
-<div class="bloc-prophetisme-1"></div>
-<div class="textes" data-txt="propheties"></div>
 </section>
 
 <section id="messages" hidden><h2>Messages Prophétiques</h2>
@@ -790,7 +782,6 @@ function chargerPhotos(id, prefixe, texte, maxEssais = 12) {
   };
   testerNumero(1);
 }
-chargerPhotos('photos-actualites', 'prophetie', 'Prophétie', 12);
 chargerPhotos('photos-messages', 'message', 'Message prophétique', 12);
 
 hydraterProphetisme1();
@@ -846,6 +837,20 @@ async function partagerCitation(btn) {
   } catch (e) { if (e && e.name === 'AbortError') return; }
   if (navigator.clipboard) {
     navigator.clipboard.writeText(message).then(() => info('Citation copiée !'));
+  } else {
+    window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  }
+}
+
+function partagerActualite(btn) {
+  const art = btn.closest('article');
+  const lignes = [...art.querySelectorAll(':scope > h3, :scope > p')].map(p => p.innerText.trim());
+  const lien = BASE_URL_ECC + '#actualites';
+  const message = lignes.join('\n\n') + '\n\n' + lien;
+  if (navigator.share) {
+    navigator.share({title: 'Actualités Prophétiques', text: message}).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(message).then(() => btn.textContent = 'Article copié !');
   } else {
     window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
   }
